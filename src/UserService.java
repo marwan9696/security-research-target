@@ -1,8 +1,11 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserService {
     public List<String> getUsers(List<String> input) {
-        // Bug: throws NullPointerException when input is null or empty
+        if (input == null) {
+            return new ArrayList<>();
+        }
         return input.subList(0, input.size());
     }
 }
